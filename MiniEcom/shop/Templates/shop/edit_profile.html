@@ -1,0 +1,18 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Profile</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label>Phone Number</label>
+            <input type="text" name="phone_number" value="{{ profile.phone_number }}" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label>Address</label>
+            <textarea name="address" class="form-control">{{ profile.address }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Save</button>
+    </form>
+</div>
+{% endblock %}

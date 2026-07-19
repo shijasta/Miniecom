@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Add Item to Order #{{ order.id }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="product" class="form-label">Product</label>
+            <select id="product" name="product" class="form-select">
+                {% for product in products %}
+                <option value="{{ product.id }}">{{ product.name }} (₹{{ product.price }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity</label>
+            <input type="number" id="quantity" name="quantity" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-success">Add Item</button>
+        <a href="{% url 'orders' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

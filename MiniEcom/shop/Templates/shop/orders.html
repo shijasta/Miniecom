@@ -1,0 +1,51 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>My Orders</h2>
+    <div class="row">
+        {% for order in orders %}
+        <div class="col-md-6 mb-4">  <!-- two cards per row -->
+            <div class="card">
+                <div class="card-header">
+                    <strong>Order #{{ order.id }}</strong> — {{ order.order_date }} — Status: {{ order.status }}
+                </div>
+                <div class="card-body">
+                    <h5>Items</h5>
+                    <table class="table table-sm table-striped">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Subtotal</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.orderitem_set.all %}
+                            <tr>
+                                <td>{{ item.product.name }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>₹{{ item.price }}</td>
+                                <td>₹{{ item.get_total_price }}</td>
+                                <td>
+                                    <a href="{% url 'edit_order_item' item.id %}" class="btn btn-sm btn-warning">Edit</a>
+                                    <a href="{% url 'delete_order_item' item.id %}" class="btn btn-sm btn-danger">Delete</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No items in this order yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <p class="fw-bold text-end">Grand Total: ₹{{ order.get_total }}</p>
+                    <a href="{% url 'add_order_item' order.id %}" class="btn btn-sm btn-primary">Add Item</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
